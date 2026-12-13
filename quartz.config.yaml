@@ -1,13 +1,13 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Cherry’s Diarium
+  pageTitle: Quang Nguyen
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: cherryquartzio.github.io
+  baseUrl: notes.quangmn.com
   ignorePatterns:
     - private
     - templates
@@ -168,6 +168,11 @@ plugins:
       position: left
       priority: 20
       group: toolbar
+  - source: "./quartz/plugins/solorium-search"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 99
   - source: "@quartz-community/backlinks"
     enabled: true
     layout:

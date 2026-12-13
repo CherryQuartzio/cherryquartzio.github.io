@@ -454,9 +454,51 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   }
 }
 
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon {
+  grid-area: input;
+  align-self: center;
+  justify-self: start;
+  z-index: 2;
+  margin-left: 0.75rem;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  pointer-events: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon .icon-clear {
+  display: none;
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
+  color: var(--dark);
+  background-color: var(--highlight);
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query .icon-search {
+  display: none;
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query .icon-clear {
+  display: block;
+}
+
 .search > .search-container > .search-space > .search-prompt > input.search-bar {
   margin-bottom: 0;
-  padding: 0.9rem 1.25rem;
+  padding: 0.9rem 1.25rem 0.9rem 3.1rem;
   font-size: 1rem;
   border-radius: 10px;
   border: 1px solid var(--lightgray);
@@ -621,11 +663,20 @@ blockquote,
   mask-position: center;
 }
 
-// Explorer & TOC headers: position fold chevron at the right edge of the block
+// Explorer & TOC headers: position fold chevron at the right edge of the block without horizontal scrollbar
+.explorer,
+.toc,
+.explorer-content,
+ul.toc-content.overflow {
+  overflow-x: hidden;
+}
+
 button.explorer-toggle.desktop-explorer,
 button.toc-header {
   width: 100%;
   justify-content: space-between;
+  padding-right: 2px;
+  box-sizing: border-box;
 }
 
 button.explorer-toggle.desktop-explorer .fold,

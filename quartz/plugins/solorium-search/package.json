@@ -1,0 +1,33 @@
+{
+  "name": "solorium-search",
+  "version": "1.0.0",
+  "description": "Leading search/clear icon for Quartz search bar",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "solorium-search",
+    "displayName": "Solorium Search Icon",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "SearchIcon": {
+        "displayName": "Search Prompt Icon",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 99
+      }
+    }
+  }
+}
