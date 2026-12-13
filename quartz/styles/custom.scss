@@ -54,9 +54,13 @@ pre > code > [data-line]::before {
 }
 
 .explorer-content .folder-outer > ul {
-  border-left: 1px solid var(--lightgray);
+  border-left: none;
   margin-left: calc(6px + 0.45em);
   padding-left: 0.65rem;
+  background-image: linear-gradient(to bottom, var(--lightgray), var(--lightgray));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position: 1px top;
 }
 
 .explorer-content ul > li {
@@ -66,7 +70,7 @@ pre > code > [data-line]::before {
 .explorer-content .folder-outer > ul > li:has(> a.active)::before {
   content: "";
   position: absolute;
-  left: -0.65rem;
+  left: calc(-0.65rem + 0.5px);
   top: 0;
   bottom: 0;
   width: 2px;
@@ -407,13 +411,15 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 }
 
 .search > .search-container > .search-space {
-  width: 95vw;
-  max-width: 560px;
+  width: 65%;
+  max-width: 960px;
   margin-top: 10vh;
 }
 
-.search > .search-container > .search-space.display-results {
-  max-width: 960px;
+@media all and not (min-width: 1200px) {
+  .search > .search-container > .search-space {
+    width: 90%;
+  }
 }
 
 .search > .search-container > .search-space > .search-prompt > input.search-bar {
@@ -551,5 +557,35 @@ blockquote,
 .table-container > table td {
   border: 1px solid var(--lightgray);
   padding: 0.4rem 0.75rem;
+}
+
+// Breadcrumbs: replace ❯ text character with right chevron SVG
+.breadcrumb-element p {
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  width: 14px;
+  height: 14px;
+  margin-left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+}
+
+.breadcrumb-element p::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  display: block;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E");
+  -webkit-mask-size: 14px 14px;
+  mask-size: 14px 14px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
