@@ -48,11 +48,15 @@ pre > code > [data-line]::before {
   white-space: nowrap;
 }
 
-// Explorer: indentation guide lines + neutral colors + bold segment & text on active page
+// Explorer: indentation guide lines (shifted +0.45em to align with chevron) + neutral text + accent active segment
+.explorer-content {
+  font-size: 0.9rem;
+}
+
 .explorer-content .folder-outer > ul {
   border-left: 1px solid var(--lightgray);
-  margin-left: 6px;
-  padding-left: 0.8rem;
+  margin-left: calc(6px + 0.45em);
+  padding-left: 0.65rem;
 }
 
 .explorer-content ul > li {
@@ -62,16 +66,16 @@ pre > code > [data-line]::before {
 .explorer-content .folder-outer > ul > li:has(> a.active)::before {
   content: "";
   position: absolute;
-  left: -0.8rem;
+  left: -0.65rem;
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: var(--dark);
+  background-color: var(--secondary);
 }
 
 .explorer-content ul li > a,
 .explorer-content .folder-container {
-  font-size: 0.9rem;
+  font-size: 1em;
   line-height: 1.5rem;
   padding: 0.15em 0.45em;
   margin: 0;
@@ -221,7 +225,7 @@ article h3 {
   border-radius: 0.4rem;
 }
 
-// Table of Contents: indentation guide lines starting from h3 (depth-1+), bold dark active entry & segment
+// Table of Contents: guide lines starting from h3 aligned to depth-0 text (0.45em), accent active segment
 .toc button.toc-header h3 {
   font-size: 0.95rem;
   font-weight: 700;
@@ -231,6 +235,7 @@ article h3 {
 ul.toc-content.overflow {
   border-left: none;
   padding-left: 0;
+  font-size: 0.9rem;
 }
 
 ul.toc-content.overflow > li.depth-0 {
@@ -241,7 +246,7 @@ ul.toc-content.overflow > li.depth-0 {
 ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end) {
   --depth: 1;
   position: relative;
-  padding-left: calc(0.75rem + (var(--depth) - 1) * 1rem);
+  padding-left: calc(0.45em + 0.35rem + (var(--depth) - 1) * 1rem);
   background-image: repeating-linear-gradient(
     to right,
     var(--lightgray) 0 1px,
@@ -249,7 +254,7 @@ ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end) {
   );
   background-repeat: no-repeat;
   background-size: calc((var(--depth) - 1) * 1rem + 1px) 100%;
-  background-position: left top;
+  background-position: 0.45em top;
 }
 
 ul.toc-content.overflow > li.depth-1 { --depth: 1; }
@@ -263,7 +268,7 @@ ul.toc-content.overflow > li > a {
   color: var(--gray);
   font-weight: 400;
   opacity: 1;
-  font-size: 0.9rem;
+  font-size: 1em;
   padding: 0.15em 0.45em;
   margin: 0;
   border-left: none;
@@ -286,11 +291,11 @@ ul.toc-content.overflow > li > a.in-view {
 ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end):has(> a.in-view):not(:has(~ li > a.in-view))::before {
   content: "";
   position: absolute;
-  left: calc((var(--depth, 1) - 1) * 1rem);
+  left: calc(0.45em + (var(--depth, 1) - 1) * 1rem - 0.5px);
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: var(--dark);
+  background-color: var(--secondary);
 }
 
 ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in-view {
