@@ -42,11 +42,48 @@ pre > code > [data-line]::before {
   white-space: nowrap;
 }
 
-// Match Explorer folder entry height to page entry height
+// Match Explorer folder entry height to page entry height + neutral colors + TOC-style active state
 .explorer-content ul li > a,
 .explorer-content .folder-container {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.5rem;
+  padding: 0.15em 0.45em;
+  margin: 0 -0.45em;
+  border-radius: 0.4rem;
+  color: var(--gray);
+  opacity: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.explorer-content ul li > a {
+  display: block;
+  font-weight: 400;
+}
+
+.explorer-content .folder-container {
+  font-weight: 600;
+}
+
+.explorer-content .folder-icon {
+  color: var(--gray);
+  transition: color 0.15s ease, transform 0.3s;
+}
+
+.explorer-content ul li > a:hover,
+.explorer-content .folder-container:hover,
+.explorer-content .folder-container:hover .folder-icon {
+  color: var(--dark);
+}
+
+.explorer-content ul li > a:hover,
+.explorer-content .folder-container:hover {
+  background-color: var(--highlight);
+}
+
+.explorer-content ul li > a.active {
+  color: var(--dark);
+  font-weight: 700;
+  opacity: 1;
 }
 
 .explorer-content .folder-container > div {
@@ -158,7 +195,7 @@ article h3 {
   border-radius: 0.4rem;
 }
 
-// Table of Contents: Solorium rounded hover pills + accent indicator on active links
+// Table of Contents: only bold dark the current section (no trail, no colored line)
 .toc button.toc-header h3 {
   font-size: 0.95rem;
   font-weight: 700;
@@ -166,19 +203,21 @@ article h3 {
 }
 
 ul.toc-content.overflow {
-  border-left: 1px solid var(--lightgray);
-  padding-left: 0.6rem;
+  border-left: none;
+  padding-left: 0;
 }
 
 ul.toc-content.overflow > li > a {
   color: var(--gray);
+  font-weight: 400;
   opacity: 1;
   font-size: 0.9rem;
   padding: 0.15em 0.45em;
-  border-left: 2px solid transparent;
-  border-radius: 0 0.4rem 0.4rem 0;
+  margin: 0 -0.45em;
+  border-left: none;
+  border-radius: 0.4rem;
   display: block;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 ul.toc-content.overflow > li > a:hover {
@@ -187,10 +226,160 @@ ul.toc-content.overflow > li > a:hover {
 }
 
 ul.toc-content.overflow > li > a.in-view {
+  color: var(--gray);
+  font-weight: 400;
+  opacity: 1;
+}
+
+ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in-view {
   color: var(--dark);
   font-weight: 700;
   opacity: 1;
-  border-left-color: var(--secondary);
+}
+
+// Search UI: replicate Ghost sodo-search styling
+.search > .search-button {
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  height: 2.2rem;
+  padding: 0 0.75rem 0 0.25rem;
+  background-color: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.search > .search-button:hover {
+  border-color: rgba(0, 0, 0, 0.22);
+  background-color: var(--highlight);
+}
+
+:root[saved-theme="dark"] .search > .search-button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.search > .search-button > p {
+  color: var(--gray);
+  font-weight: 400;
+  font-size: 0.88rem;
+}
+
+.search > .search-button svg .search-path {
+  stroke: var(--gray);
+}
+
+.search > .search-container {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+:root[saved-theme="dark"] .search > .search-container {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.search > .search-container > .search-space {
+  width: 95vw;
+  max-width: 560px;
+  margin-top: 10vh;
+}
+
+.search > .search-container > .search-space.display-results {
+  max-width: 960px;
+}
+
+.search > .search-container > .search-space > .search-prompt > input.search-bar {
+  margin-bottom: 0;
+  padding: 0.9rem 1.25rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: #ffffff;
+  color: var(--dark);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+}
+
+:root[saved-theme="dark"] .search > .search-container > .search-space > .search-prompt > input.search-bar {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.search > .search-container > .search-space > .search-prompt > input.search-bar::placeholder {
+  color: var(--gray);
+  opacity: 0.85;
+}
+
+.search > .search-container > .search-space.display-results > .search-prompt > input.search-bar {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: var(--lightgray);
+  box-shadow: none;
+}
+
+.search > .search-container > .search-space > .search-prompt > .search-layout,
+.search > .search-container > .search-space > .search-preview {
+  border-radius: 10px;
+  border-color: var(--lightgray);
+  background: #ffffff;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+}
+
+:root[saved-theme="dark"] .search > .search-container > .search-space > .search-prompt > .search-layout,
+:root[saved-theme="dark"] .search > .search-container > .search-space > .search-preview {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.search > .search-container > .search-space.display-results > .search-prompt > .search-layout,
+.search > .search-container > .search-space.display-results > .search-preview {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+@media all and (min-width: 801px) {
+  .search > .search-container > .search-space[data-preview="true"].display-results > .search-prompt > .search-layout {
+    border-bottom-right-radius: 0;
+  }
+
+  .search > .search-container > .search-space[data-preview="true"].display-results > .search-preview {
+    border-left: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+.search .search-layout > .results-container .result-card {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+.search .search-layout > .results-container .result-card:hover,
+.search .search-layout > .results-container .result-card:focus,
+.search .search-layout > .results-container .result-card.focus {
+  background: #f5f5f5;
+}
+
+:root[saved-theme="dark"] .search .search-layout > .results-container .result-card:hover,
+:root[saved-theme="dark"] .search .search-layout > .results-container .result-card:focus,
+:root[saved-theme="dark"] .search .search-layout > .results-container .result-card.focus {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.search .search-layout > .results-container .result-card > h3 {
+  color: var(--dark);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.search .search-layout > .results-container .result-card > p {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.search .search-layout > .results-container .result-card > ul > li > p {
+  border-radius: 0.4rem;
+  background-color: var(--highlight);
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 0.78rem;
 }
 
 // Prose links: underlined accent links matching Solorium
