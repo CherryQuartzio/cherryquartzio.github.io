@@ -1,5 +1,127 @@
 @use "./variables.scss" as *;
 
+// Solorium (quangmn.com) color palette & typography overrides (unlayered to override @layer obsidian)
+:root,
+:root[saved-theme="light"],
+:root[saved-theme="light"] body,
+:root[saved-theme="light"] #quartz-root,
+:root[saved-theme="light"] .center {
+  --bg1: #f9f8f2;
+  --bg2: #f2f0e6;
+  --bg3: rgba(151, 163, 175, 0.14);
+  --ui1: rgba(0, 0, 0, 0.08);
+  --ui2: rgba(0, 0, 0, 0.14);
+  --ui3: rgba(0, 0, 0, 0.22);
+  --tx1: #15171a;
+  --tx2: rgba(0, 0, 0, 0.7);
+  --tx3: rgba(0, 0, 0, 0.5);
+  --ax1: #5a5548;
+  --ax2: #736d5e;
+  --ax3: #5a5548;
+
+  --background-primary: #f9f8f2;
+  --background-primary-alt: #f2f0e6;
+  --background-secondary: #f2f0e6;
+  --background-secondary-alt: #ebe8dc;
+  --background-modifier-border: rgba(0, 0, 0, 0.08);
+  --background-modifier-border-hover: rgba(0, 0, 0, 0.14);
+  --background-modifier-border-focus: #5a5548;
+  --background-modifier-hover: rgba(90, 85, 72, 0.1);
+  --text-normal: #15171a;
+  --text-muted: rgba(0, 0, 0, 0.7);
+  --text-faint: rgba(0, 0, 0, 0.5);
+  --text-accent: #5a5548;
+  --text-accent-hover: #736d5e;
+  --interactive-accent: #5a5548;
+  --interactive-accent-hover: #736d5e;
+  --link-color: #5a5548;
+  --link-color-hover: #736d5e;
+  --code-background: #f0eee4;
+  --code-normal: #15171a;
+
+  --light: #f9f8f2;
+  --lightgray: rgba(0, 0, 0, 0.08);
+  --gray: rgba(0, 0, 0, 0.55);
+  --darkgray: #15171a;
+  --dark: #15171a;
+  --secondary: #5a5548;
+  --tertiary: #736d5e;
+  --highlight: rgba(90, 85, 72, 0.12);
+  --textHighlight: rgba(90, 85, 72, 0.22);
+}
+
+:root[saved-theme="dark"],
+:root[saved-theme="dark"] body,
+:root[saved-theme="dark"] #quartz-root,
+:root[saved-theme="dark"] .center {
+  --bg1: #000000;
+  --bg2: #0d0d0d;
+  --bg3: rgba(151, 163, 175, 0.14);
+  --ui1: rgba(255, 255, 255, 0.16);
+  --ui2: rgba(255, 255, 255, 0.24);
+  --ui3: rgba(255, 255, 255, 0.34);
+  --tx1: #ffffff;
+  --tx2: rgba(255, 255, 255, 0.64);
+  --tx3: rgba(255, 255, 255, 0.45);
+  --ax1: #969184;
+  --ax2: #b0ab9d;
+  --ax3: #969184;
+
+  --background-primary: #000000;
+  --background-primary-alt: #0d0d0d;
+  --background-secondary: #0d0d0d;
+  --background-secondary-alt: #161616;
+  --background-modifier-border: rgba(255, 255, 255, 0.18);
+  --background-modifier-border-hover: rgba(255, 255, 255, 0.28);
+  --background-modifier-border-focus: #969184;
+  --background-modifier-hover: rgba(150, 145, 132, 0.16);
+  --text-normal: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.64);
+  --text-faint: rgba(255, 255, 255, 0.48);
+  --text-accent: #969184;
+  --text-accent-hover: #b0ab9d;
+  --interactive-accent: #969184;
+  --interactive-accent-hover: #b0ab9d;
+  --link-color: #969184;
+  --link-color-hover: #b0ab9d;
+  --code-background: #141414;
+  --code-normal: #ffffff;
+
+  --light: #000000;
+  --lightgray: rgba(255, 255, 255, 0.18);
+  --gray: rgba(255, 255, 255, 0.64);
+  --darkgray: #ffffff;
+  --dark: #ffffff;
+  --secondary: #969184;
+  --tertiary: #b0ab9d;
+  --highlight: rgba(150, 145, 132, 0.16);
+  --textHighlight: rgba(150, 145, 132, 0.28);
+}
+
+:root,
+body,
+#quartz-root,
+.center {
+  --font-text: var(--bodyFont);
+  --font-interface: var(--bodyFont);
+  --font-monospace: var(--codeFont);
+  --bodyFont: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --headerFont: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --codeFont: "JetBrains Mono", Menlo, Consolas, monospace;
+  --titleFont: "Urbanist", "Manrope", sans-serif;
+}
+
+body {
+  transition: background-color 0.5s ease;
+}
+
+.page-title,
+.page-title a {
+  font-family: var(--titleFont);
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
 // Fix code block line numbers wrapping onto multiple lines on 2+ digit numbers
 pre > code,
 pre > code[data-language] {
