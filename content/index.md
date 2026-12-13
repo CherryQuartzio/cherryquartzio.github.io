@@ -1,6 +1,17 @@
 ---
-title: Welcome to Quartz
+publish: true
+title: Notebase
+created: 2026-12-13
+modified: 2026-12-13T02:37:38.135Z
 ---
 
-This is a blank Quartz installation.
-See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+
+## Welcome
+
+Public notes and technical documentation synced from Notebase.
+
+## Initial Pages
+
+- [[reverse-wireguard-tunnel|Dual-Pathway Reverse WireGuard VPN Tunnel]]
+- [[Behavioral Question Stories]]
+- [[Delivery Tips]]
