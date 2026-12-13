@@ -41,6 +41,7 @@ export const linksDefaults: Required<Omit<LinksConfig, "enabled" | "order">> = {
   lazyLoad: false,
   externalLinkIcon: true,
   disableBrokenWikilinks: true,
+  stripBrokenLinks: false,
 }
 
 /** Defaults of the former crawl-links plugin, applied when its config entry is migrated. */
@@ -274,6 +275,33 @@ export function markLinksToRemovedPages(
   return markUnpublishedLinks(published, removedPages(all, published, filteredBy))
 }
 
+/**
+ * Unwrap internal links marked `broken` (missing target or unpublished page) into their children
+ * so links to unpublished pages render as plain text instead of clickable anchors.
+ */
+export function stripBrokenLinkNodes(tree: Root): void {
+  const unwrap = (parent: Root | Element): void => {
+    for (let i = parent.children.length - 1; i >= 0; i--) {
+      const child = parent.children[i]
+      if (child.type !== "element") continue
+      if (child.children.length > 0) {
+        unwrap(child)
+      }
+      if (child.tagName !== "a") continue
+      const className = child.properties?.className
+      const classes = Array.isArray(className)
+        ? className
+        : typeof className === "string"
+          ? className.split(/\s+/)
+          : []
+      if (classes.includes("internal") && classes.includes("broken")) {
+        parent.children.splice(i, 1, ...child.children)
+      }
+    }
+  }
+  unwrap(tree)
+}
+
 /** The Links instance marks links to removed pages after filtering (see build.ts). */
 export type LinksInstance = QuartzTransformerPluginInstance & { marksBrokenLinks: boolean }
 
@@ -281,7 +309,16 @@ export const Links: QuartzTransformerPlugin<LinksConfig> = (userOpts) => {
   const opts = { ...linksDefaults, ...userOpts }
   const instance: LinksInstance = {
     name: "Links",
-    marksBrokenLinks: opts.disableBrokenWikilinks,
+    marksBrokenLinks: opts.disableBrokenWikilinks || opts.stripBrokenLinks,
+    ...(opts.stripBrokenLinks
+      ? {
+          renderTransforms() {
+            return {
+              after: [(tree: Root) => stripBrokenLinkNodes(tree)],
+            }
+          },
+        }
+      : {}),
     htmlPlugins(ctx) {
       return [
         () => {
@@ -394,10 +431,13 @@ export const Links: QuartzTransformerPlugin<LinksConfig> = (userOpts) => {
                 if (isInternal) {
                   dest = node.properties.href = resolveLink(dest)
                   const full = canonicalSlug(dest, curSlug)
-                  outgoing.add(simplifySlug(full))
+                  const isMissing = linkTargetMissing(ctx.allSlugs, full)
+                  if (!(opts.stripBrokenLinks && isMissing)) {
+                    outgoing.add(simplifySlug(full))
+                  }
                   node.properties["data-slug"] = full
 
-                  if (opts.disableBrokenWikilinks && linkTargetMissing(ctx.allSlugs, full)) {
+                  if ((opts.disableBrokenWikilinks || opts.stripBrokenLinks) && isMissing) {
                     classes.push("broken")
                     node.properties.className = classes
                   }

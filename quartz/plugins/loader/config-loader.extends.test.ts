@@ -202,6 +202,7 @@ plugins: []
       lazyLoad: false,
       externalLinkIcon: true,
       disableBrokenWikilinks: true,
+      stripBrokenLinks: false,
       enabled: true,
       order: 60,
     })

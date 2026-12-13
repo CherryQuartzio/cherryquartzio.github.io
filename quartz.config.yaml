@@ -43,6 +43,7 @@ configuration:
         textHighlight: rgba(150, 145, 132, 0.28)
   links:
     markdownLinkResolution: shortest
+    stripBrokenLinks: true
   contentIndex:
     enableSiteMap: true
     enableRSS: true

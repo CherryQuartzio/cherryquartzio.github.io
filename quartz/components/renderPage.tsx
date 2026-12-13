@@ -485,5 +485,12 @@ export function renderPage(
     </html>
   )
 
-  return "<!DOCTYPE html>\n" + render(doc)
+  let html = "<!DOCTYPE html>\n" + render(doc)
+  if (typeof cfg.links === "object" && cfg.links.stripBrokenLinks) {
+    html = html.replace(
+      /<a\b(?=[^>]*\bclass="[^"]*\bnote-properties-link\b)(?=[^>]*\bclass="[^"]*\bbroken\b)[^>]*>([\s\S]*?)<\/a>/g,
+      "$1",
+    )
+  }
+  return html
 }

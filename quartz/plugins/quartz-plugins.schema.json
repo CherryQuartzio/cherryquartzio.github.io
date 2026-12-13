@@ -341,6 +341,10 @@
                 "disableBrokenWikilinks": {
                   "type": "boolean",
                   "description": "Add a `broken` class to internal links whose target does not exist, as Obsidian marks unresolved links. Default true."
+                },
+                "stripBrokenLinks": {
+                  "type": "boolean",
+                  "description": "Strip links to unpublished or missing internal pages, rendering their label as plain text. Default false."
                 }
               }
             }
@@ -1105,6 +1109,10 @@
                 "disableBrokenWikilinks": {
                   "type": ["boolean", "null"],
                   "description": "Add a `broken` class to internal links whose target does not exist, as Obsidian marks unresolved links. Default true."
+                },
+                "stripBrokenLinks": {
+                  "type": ["boolean", "null"],
+                  "description": "Strip links to unpublished or missing internal pages, rendering their label as plain text. Default false."
                 }
               }
             },

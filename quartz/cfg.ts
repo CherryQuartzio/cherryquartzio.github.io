@@ -148,6 +148,8 @@ export interface LinksConfig extends BuiltinToggle {
   externalLinkIcon?: boolean
   /** Add a `broken` class to internal links whose target does not exist, as Obsidian marks unresolved links. Default `true`. */
   disableBrokenWikilinks?: boolean
+  /** Strip links to unpublished or missing internal pages, rendering their label as plain text. Default `false`. */
+  stripBrokenLinks?: boolean
 }
 
 export interface DraftsConfig extends BuiltinToggle {

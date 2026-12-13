@@ -20,6 +20,7 @@ import {
   markLinksToRemovedPages,
   markUnpublishedLinks,
   removedPages,
+  stripBrokenLinkNodes,
 } from "./links"
 import {
   buildLayeredCSS,
@@ -1617,5 +1618,55 @@ describe("links to removed pages: marks that change", () => {
     assert.deepStrictEqual(div.properties, { "data-slug": "draft" })
     const tags = (home[0] as Root).children[1] as Element
     assert.strictEqual(tags.properties["data-missing"], "")
+  })
+
+  test("stripBrokenLinks unwraps missing and unpublished links while preserving text", () => {
+    const unpublished = link("private-note")
+    const published = link("public-note")
+    const tree: Root = {
+      type: "root",
+      children: [
+        {
+          type: "element",
+          tagName: "p",
+          properties: {},
+          children: [unpublished, { type: "text", value: " and " }, published],
+        },
+      ],
+    }
+    const home = [tree, new VFile({ data: { slug: "index" } })] as Parameters<
+      typeof markUnpublishedLinks
+    >[0][0]
+    const pub = page("public-note", [])
+    markUnpublishedLinks([home, pub], new Map([["private-note", "ExplicitPublish"]]))
+
+    const plugin = Links({ stripBrokenLinks: true }) as LinksInstance
+    assert.strictEqual(plugin.marksBrokenLinks, true)
+    const transforms = plugin.renderTransforms?.({} as Parameters<typeof plugin.renderTransforms>[0])
+    for (const t of transforms?.after ?? []) {
+      t(tree, "index" as never, {} as never)
+    }
+
+    const p = tree.children[0] as Element
+    assert.strictEqual(p.children.length, 3)
+    assert.deepStrictEqual(p.children[0], { type: "text", value: "private-note" })
+    assert.strictEqual((p.children[2] as Element).tagName, "a")
+  })
+
+  test("stripBrokenLinkNodes unwraps nested broken anchors", () => {
+    const tree: Root = {
+      type: "root",
+      children: [
+        {
+          type: "element",
+          tagName: "a",
+          properties: { className: ["internal", "broken"], href: "../missing" },
+          children: [{ type: "element", tagName: "em", properties: {}, children: [{ type: "text", value: "alias" }] }],
+        },
+      ],
+    }
+    stripBrokenLinkNodes(tree)
+    assert.strictEqual(tree.children.length, 1)
+    assert.strictEqual((tree.children[0] as Element).tagName, "em")
   })
 })
