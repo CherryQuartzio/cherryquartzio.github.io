@@ -684,3 +684,55 @@ button.toc-header .fold {
   margin-left: auto;
 }
 
+// Mobile header: full-bleed width matching Solorium, burger left, reversed toolbar icons with search on right
+@media all and ($mobile) {
+  .page > #quartz-body .sidebar.left,
+  .page > #quartz-body .sidebar.left:has(.explorer) {
+    width: calc(100% + 2rem);
+    max-width: none;
+    margin: 0 -1rem;
+    padding: 1.25rem 1rem;
+    gap: 12px;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    background-color: var(--light);
+  }
+
+  .sidebar.left .explorer,
+  .sidebar.left .explorer.collapsed,
+  .sidebar.left .explorer:not(.collapsed) {
+    order: -1;
+    flex: 0 0 30px;
+    overflow: visible;
+  }
+
+  .sidebar.left .explorer button.mobile-explorer {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-left: -3px;
+    justify-content: center;
+  }
+
+  .sidebar.left .explorer .explorer-content {
+    padding-top: 4.75rem;
+  }
+
+  .sidebar.left .page-title {
+    font-size: 1.375rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sidebar.left .flex-component {
+    flex-direction: row-reverse !important;
+    margin-left: auto;
+  }
+
+  .sidebar.left .flex-component > div:first-child {
+    margin-left: 0;
+    margin-right: -5px;
+  }
+}
+
