@@ -221,7 +221,7 @@ article h3 {
   border-radius: 0.4rem;
 }
 
-// Table of Contents: indentation guide lines, bold dark active entry & line segment (no trail, no accent)
+// Table of Contents: indentation guide lines starting from h3 (depth-1+), bold dark active entry & segment
 .toc button.toc-header h3 {
   font-size: 0.95rem;
   font-weight: 700;
@@ -233,17 +233,22 @@ ul.toc-content.overflow {
   padding-left: 0;
 }
 
-ul.toc-content.overflow > li:not(.overflow-end) {
-  --depth: 0;
+ul.toc-content.overflow > li.depth-0 {
+  padding-left: 0;
+  background-image: none;
+}
+
+ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end) {
+  --depth: 1;
   position: relative;
-  padding-left: calc(0.75rem + var(--depth) * 1rem);
+  padding-left: calc(0.75rem + (var(--depth) - 1) * 1rem);
   background-image: repeating-linear-gradient(
     to right,
     var(--lightgray) 0 1px,
     transparent 1px 1rem
   );
   background-repeat: no-repeat;
-  background-size: calc(var(--depth) * 1rem + 1px) 100%;
+  background-size: calc((var(--depth) - 1) * 1rem + 1px) 100%;
   background-position: left top;
 }
 
@@ -278,10 +283,10 @@ ul.toc-content.overflow > li > a.in-view {
   opacity: 1;
 }
 
-ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view))::before {
+ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end):has(> a.in-view):not(:has(~ li > a.in-view))::before {
   content: "";
   position: absolute;
-  left: calc(var(--depth, 0) * 1rem);
+  left: calc((var(--depth, 1) - 1) * 1rem);
   top: 0;
   bottom: 0;
   width: 2px;
@@ -294,15 +299,32 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   opacity: 1;
 }
 
-// Left toolbar icon buttons: match Solorium 30x30 button, 20x20 icon, 12px spacing
+// Left toolbar icon buttons: 20x20 icons inside 30x30 buttons, search SVG flush left, all aligned on one line
 .sidebar.left .flex-component {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   gap: 12px !important;
   align-items: center;
 }
 
+.sidebar.left .flex-component > div {
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+.sidebar.left .flex-component > div:first-child {
+  margin-left: -5px;
+}
+
 .sidebar.left .flex-component .search {
-  min-width: auto;
-  max-width: none;
+  min-width: 30px;
+  max-width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .search > .search-button,
@@ -313,11 +335,13 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   border: 0;
   border-radius: 0.8rem;
   padding: 0;
+  margin: 0;
   background-color: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--darkgray);
+  line-height: 1;
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
@@ -351,13 +375,19 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 
 .darkmode svg,
 .readermode svg {
-  top: calc(50% - 10px);
-  left: calc(50% - 10px);
-  fill: currentColor;
-  color: inherit;
+  position: static;
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.darkmode svg {
+  fill: none;
+  stroke: currentColor;
 }
 
 .readermode svg {
+  fill: currentColor;
   stroke: currentColor;
 }
 

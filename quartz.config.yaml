@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Notebase
+  pageTitle: Cherry’s Diarium
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -196,6 +196,8 @@ plugins:
       position: left
       priority: 10
   - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: "./quartz/plugins/solorium-darkmode"
     enabled: true
     layout:
       position: left

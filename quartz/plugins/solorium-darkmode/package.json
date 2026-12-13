@@ -1,0 +1,40 @@
+{
+  "name": "solorium-darkmode",
+  "version": "1.0.0",
+  "description": "Solorium 3-state theme toggle (Follow system, Light, Dark) for Quartz",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "solorium-darkmode",
+    "displayName": "Solorium Theme Toggle",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "Darkmode": {
+        "displayName": "Dark Mode",
+        "defaultPosition": "left",
+        "defaultPriority": 30
+      }
+    }
+  }
+}
