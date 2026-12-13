@@ -14,6 +14,18 @@ body {
   transition: background-color 0.5s ease;
 }
 
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html body .sidebar.left .page-title,
+.page-title {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
 .page-title,
 .page-title a {
   color: var(--dark);
@@ -22,9 +34,11 @@ body {
   text-transform: lowercase;
 }
 
-.page-title a:hover {
-  color: var(--dark);
-  opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+  .page-title a:hover {
+    color: var(--dark);
+    opacity: 0.8;
+  }
 }
 
 pre {
@@ -383,14 +397,58 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   justify-content: center;
   color: var(--darkgray);
   line-height: 1;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  outline: none;
 }
 
-.search > .search-button:hover,
-.darkmode:hover,
-.readermode:hover {
-  opacity: 0.8;
-  background-color: transparent;
+.search > .search-button svg,
+.darkmode svg,
+.readermode svg,
+.sidebar.left .explorer button.mobile-explorer svg {
+  opacity: 1;
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .search > .search-button:hover,
+  .darkmode:hover,
+  .readermode:hover,
+  .sidebar.left .explorer button.mobile-explorer:hover {
+    opacity: 0.8;
+    background-color: transparent;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .page-title a:hover {
+    color: var(--dark) !important;
+    opacity: 1 !important;
+    background-color: transparent !important;
+  }
+
+  .search > .search-button:hover,
+  .darkmode:hover,
+  .readermode:hover,
+  .sidebar.left .explorer button.mobile-explorer:hover,
+  .search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
+    opacity: 1 !important;
+    background-color: transparent !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .search > .search-button,
+  .darkmode,
+  .readermode,
+  .sidebar.left .explorer button.mobile-explorer {
+    transition: background-color 0.15s ease;
+  }
+
+  .search > .search-button:active,
+  .darkmode:active,
+  .readermode:active,
+  .sidebar.left .explorer button.mobile-explorer:active {
+    background-color: rgba(150, 150, 150, 0.2);
+  }
 }
 
 .search > .search-button > p,
@@ -483,9 +541,11 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   cursor: pointer;
 }
 
-.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
-  color: var(--dark);
-  background-color: var(--highlight);
+@media (hover: hover) and (pointer: fine) {
+  .search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
+    color: var(--dark);
+    background-color: var(--highlight);
+  }
 }
 
 .search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query .icon-search {
@@ -721,16 +781,18 @@ button.toc-header .fold {
   .sidebar.left .explorer button.mobile-explorer {
     width: 30px;
     height: 30px;
+    border-radius: 0.8rem;
     padding: 0;
     margin-left: -3px;
     justify-content: center;
+    outline: none;
   }
 
   .sidebar.left .explorer .explorer-content {
     padding-top: 4.5rem;
   }
 
-  .sidebar.left .page-title {
+  html body .sidebar.left .page-title {
     font-size: 1.375rem;
     line-height: 1;
     white-space: nowrap;
