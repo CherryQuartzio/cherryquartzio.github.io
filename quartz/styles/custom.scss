@@ -55,10 +55,14 @@
 .search > .search-button:focus-visible,
 .darkmode:focus-visible,
 .readermode:focus-visible,
-.sidebar.left .explorer button.mobile-explorer:focus-visible,
-.search > .search-container > .search-space > .search-prompt > input.search-bar:focus-visible {
+.sidebar.left .explorer button.mobile-explorer:focus-visible {
   outline: 2px solid var(--dark);
   outline-offset: 2px;
+}
+
+.search > .search-container > .search-space > .search-prompt > input.search-bar:focus,
+.search > .search-container > .search-space > .search-prompt > input.search-bar:focus-visible {
+  outline: none;
 }
 
 main[id]:focus {
@@ -565,6 +569,69 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 .readermode svg {
   fill: currentColor;
   stroke: currentColor;
+  transform-origin: center;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.search > .search-button::before {
+  transform-origin: center;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (pointer: coarse) {
+  .search > .search-button:active::before,
+  .readermode:active svg {
+    transform: scale(0.86);
+  }
+}
+
+.search > .search-button.is-pressed::before,
+.readermode.is-pressed svg {
+  transform: scale(0.86);
+}
+
+@keyframes searchClickPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(0.84) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes readerClickPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  38% {
+    transform: scale(0.84) rotate(8deg);
+  }
+  72% {
+    transform: scale(1.06) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.search > .search-button.is-search-clicked::before {
+  animation: searchClickPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.readermode.is-reader-clicked svg {
+  animation: readerClickPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search > .search-button::before,
+  .readermode svg {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 .search > .search-container {

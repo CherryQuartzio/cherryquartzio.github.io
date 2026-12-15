@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
 
 permissions:
   contents: read
@@ -43,6 +45,8 @@ jobs:
         run: npm ci
       - name: Install Quartz plugins
         run: npx quartz plugin install
+      - name: Sync theme colors from Ghost
+        run: node ./quartz/scripts/sync-ghost-theme.mjs
       - name: Build Quartz
         run: npx quartz build
       - name: Upload artifact

@@ -64,6 +64,81 @@ const inlineScript = `(() => {
     }
   }
 
+  function triggerPop(el, cls, durationMs) {
+    if (!el) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    clearTimeout(el._popAnimTimer);
+    el._popAnimTimer = setTimeout(() => {
+      el.classList.remove(cls);
+    }, durationMs);
+  }
+
+  if (!window.__soloriumIconAnimAttached) {
+    window.__soloriumIconAnimAttached = true;
+
+    let pressedEl = null;
+    const pressSelector = ".search > .search-button, .readermode";
+
+    const clearPressed = () => {
+      if (!pressedEl) return;
+      pressedEl.classList.remove("is-pressed");
+      pressedEl = null;
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
+        const target = e.target && e.target.closest ? e.target.closest(pressSelector) : null;
+        if (target === pressedEl) return;
+        clearPressed();
+        if (!target) return;
+        pressedEl = target;
+        pressedEl.classList.add("is-pressed");
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!pressedEl || e.pointerType === "touch") return;
+        const inside = e.target instanceof Node && pressedEl.contains(e.target);
+        if ((e.buttons & 1) === 0 || !inside) {
+          clearPressed();
+        }
+      },
+      true,
+    );
+
+    for (const evt of ["pointerup", "pointercancel", "mouseup", "dragstart", "dragend", "contextmenu", "scroll"]) {
+      window.addEventListener(evt, clearPressed, true);
+    }
+    for (const evt of ["blur", "visibilitychange", "pagehide", "pageshow"]) {
+      window.addEventListener(evt, clearPressed, false);
+    }
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        const searchBtn = e.target && e.target.closest ? e.target.closest(".search > .search-button") : null;
+        if (searchBtn) {
+          triggerPop(searchBtn, "is-search-clicked", 300);
+          return;
+        }
+        const readerBtn = e.target && e.target.closest ? e.target.closest(".readermode") : null;
+        if (readerBtn) {
+          triggerPop(readerBtn, "is-reader-clicked", 340);
+        }
+      },
+      true,
+    );
+  }
+
   document.addEventListener("nav", setup);
   document.addEventListener("render", setup);
 })();`;
