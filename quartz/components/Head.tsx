@@ -76,6 +76,9 @@ export default (() => {
           </>
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {cfg.theme?.colors?.lightMode?.light && (
+          <meta name="theme-color" content={cfg.theme.colors.lightMode.light} />
+        )}
 
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />

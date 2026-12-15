@@ -4,14 +4,69 @@
 :root,
 :root[saved-theme="light"] {
   --code-background: #f6f6f6;
+  --control-border: rgba(0, 0, 0, 0.44);
+  --transition-duration: 0.5s;
 }
 
 :root[saved-theme="dark"] {
   --code-background: rgba(151, 163, 175, 0.14);
+  --control-border: rgba(255, 255, 255, 0.45);
+}
+
+// Accessibility utilities & focus discipline
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 99999;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--light);
+  color: var(--dark);
+  border: 2px solid var(--dark);
+  font-family: var(--bodyFont);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible,
+.search > .search-button:focus-visible,
+.darkmode:focus-visible,
+.readermode:focus-visible,
+.sidebar.left .explorer button.mobile-explorer:focus-visible,
+.search > .search-container > .search-space > .search-prompt > input.search-bar:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+main[id]:focus {
+  outline: none;
 }
 
 body {
-  transition: background-color 0.5s ease;
+  transition: background-color var(--transition-duration) ease;
 }
 
 * {
@@ -100,7 +155,9 @@ pre > code > [data-line]::before {
   border-radius: 0.4rem;
   color: var(--gray);
   opacity: 1;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .explorer-content ul li > a {
@@ -114,7 +171,9 @@ pre > code > [data-line]::before {
 
 .explorer-content .folder-icon {
   color: var(--gray);
-  transition: color 0.15s ease, transform 0.3s;
+  transition:
+    color 0.15s ease,
+    transform 0.3s;
 }
 
 .explorer-content ul li > a:hover,
@@ -143,7 +202,7 @@ pre > code > [data-line]::before {
 .explorer-content .folder-container div > button.folder-button {
   padding: 0;
   margin: 0;
-  min-height: 0;
+  min-height: 24px;
   height: auto;
   line-height: inherit;
 }
@@ -307,12 +366,24 @@ ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end) {
   background-position: 0.45em top;
 }
 
-ul.toc-content.overflow > li.depth-1 { --depth: 1; }
-ul.toc-content.overflow > li.depth-2 { --depth: 2; }
-ul.toc-content.overflow > li.depth-3 { --depth: 3; }
-ul.toc-content.overflow > li.depth-4 { --depth: 4; }
-ul.toc-content.overflow > li.depth-5 { --depth: 5; }
-ul.toc-content.overflow > li.depth-6 { --depth: 6; }
+ul.toc-content.overflow > li.depth-1 {
+  --depth: 1;
+}
+ul.toc-content.overflow > li.depth-2 {
+  --depth: 2;
+}
+ul.toc-content.overflow > li.depth-3 {
+  --depth: 3;
+}
+ul.toc-content.overflow > li.depth-4 {
+  --depth: 4;
+}
+ul.toc-content.overflow > li.depth-5 {
+  --depth: 5;
+}
+ul.toc-content.overflow > li.depth-6 {
+  --depth: 6;
+}
 
 ul.toc-content.overflow > li > a {
   color: var(--gray);
@@ -324,7 +395,9 @@ ul.toc-content.overflow > li > a {
   border-left: none;
   border-radius: 0.4rem;
   display: block;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 ul.toc-content.overflow > li > a:hover {
@@ -338,7 +411,8 @@ ul.toc-content.overflow > li > a.in-view {
   opacity: 1;
 }
 
-ul.toc-content.overflow > li:not(.depth-0):not(.overflow-end):has(> a.in-view):not(:has(~ li > a.in-view))::before {
+ul.toc-content.overflow
+  > li:not(.depth-0):not(.overflow-end):has(> a.in-view):not(:has(~ li > a.in-view))::before {
   content: "";
   position: absolute;
   left: calc(0.45em + (var(--depth, 1) - 1) * 1rem - 0.5px);
@@ -397,7 +471,6 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   justify-content: center;
   color: var(--darkgray);
   line-height: 1;
-  outline: none;
 }
 
 .search > .search-button svg,
@@ -429,7 +502,11 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   .darkmode:hover,
   .readermode:hover,
   .sidebar.left .explorer button.mobile-explorer:hover,
-  .search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
+  .search
+    > .search-container
+    > .search-space
+    > .search-prompt
+    > .search-prompt-icon.has-query:hover {
     opacity: 1 !important;
     background-color: transparent !important;
   }
@@ -529,7 +606,9 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   justify-content: center;
   color: var(--gray);
   pointer-events: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .search > .search-container > .search-space > .search-prompt > .search-prompt-icon .icon-clear {
@@ -542,17 +621,31 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query:hover {
+  .search
+    > .search-container
+    > .search-space
+    > .search-prompt
+    > .search-prompt-icon.has-query:hover {
     color: var(--dark);
     background-color: var(--highlight);
   }
 }
 
-.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query .icon-search {
+.search
+  > .search-container
+  > .search-space
+  > .search-prompt
+  > .search-prompt-icon.has-query
+  .icon-search {
   display: none;
 }
 
-.search > .search-container > .search-space > .search-prompt > .search-prompt-icon.has-query .icon-clear {
+.search
+  > .search-container
+  > .search-space
+  > .search-prompt
+  > .search-prompt-icon.has-query
+  .icon-clear {
   display: block;
 }
 
@@ -561,15 +654,22 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
   padding: 0.9rem 1.25rem 0.9rem 3.1rem;
   font-size: 1rem;
   border-radius: 10px;
-  border: 1px solid var(--lightgray);
+  border: 1px solid var(--control-border);
   background: #ffffff;
   color: var(--dark);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.08);
 }
 
-:root[saved-theme="dark"] .search > .search-container > .search-space > .search-prompt > input.search-bar {
+:root[saved-theme="dark"]
+  .search
+  > .search-container
+  > .search-space
+  > .search-prompt
+  > input.search-bar {
   background: #141414;
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--control-border);
 }
 
 .search > .search-container > .search-space > .search-prompt > input.search-bar::placeholder {
@@ -587,15 +687,22 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 .search > .search-container > .search-space > .search-prompt > .search-layout,
 .search > .search-container > .search-space > .search-preview {
   border-radius: 10px;
-  border-color: var(--lightgray);
+  border-color: var(--control-border);
   background: #ffffff;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.08);
 }
 
-:root[saved-theme="dark"] .search > .search-container > .search-space > .search-prompt > .search-layout,
+:root[saved-theme="dark"]
+  .search
+  > .search-container
+  > .search-space
+  > .search-prompt
+  > .search-layout,
 :root[saved-theme="dark"] .search > .search-container > .search-space > .search-preview {
   background: #141414;
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--control-border);
 }
 
 .search > .search-container > .search-space.display-results > .search-prompt > .search-layout,
@@ -606,11 +713,18 @@ ul.toc-content.overflow > li:has(> a.in-view):not(:has(~ li > a.in-view)) > a.in
 }
 
 @media all and (min-width: 801px) {
-  .search > .search-container > .search-space[data-preview="true"].display-results > .search-prompt > .search-layout {
+  .search
+    > .search-container
+    > .search-space[data-preview="true"].display-results
+    > .search-prompt
+    > .search-layout {
     border-bottom-right-radius: 0;
   }
 
-  .search > .search-container > .search-space[data-preview="true"].display-results > .search-preview {
+  .search
+    > .search-container
+    > .search-space[data-preview="true"].display-results
+    > .search-preview {
     border-left: 0;
     border-bottom-left-radius: 0;
   }
@@ -785,7 +899,6 @@ button.toc-header .fold {
     padding: 0;
     margin-left: -3px;
     justify-content: center;
-    outline: none;
   }
 
   .sidebar.left .explorer .explorer-content {
@@ -809,3 +922,53 @@ button.toc-header .fold {
   }
 }
 
+// Synchronize foreground colors, backgrounds, and borders during active theme toggle
+html.is-theme-transitioning body,
+html.is-theme-transitioning
+  :is(
+    main,
+    article,
+    aside,
+    header,
+    footer,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    a,
+    li,
+    code,
+    pre,
+    blockquote,
+    hr,
+    table,
+    th,
+    td,
+    .page-title,
+    .page-title a,
+    .content-meta,
+    .note-properties,
+    .note-properties-header,
+    .explorer-content,
+    .explorer-content ul li > a,
+    .explorer-content .folder-container,
+    .explorer-content .folder-icon,
+    .toc,
+    .toc button.toc-header h3,
+    ul.toc-content.overflow > li > a,
+    .search > .search-button,
+    .darkmode,
+    .readermode,
+    .page > #quartz-body .sidebar.left,
+    .sidebar.left .explorer button.mobile-explorer,
+    .callout,
+    input[type="checkbox"]
+  ) {
+  transition:
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease,
+    border-color var(--transition-duration) ease;
+}

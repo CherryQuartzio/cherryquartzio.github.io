@@ -33,7 +33,31 @@ html {
   width: 100vw;
 
   @media all and ($mobile) {
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 5.5rem;
+  }
+}
+
+[id],
+main[id] {
+  scroll-margin-top: 2rem;
+
+  @media all and ($mobile) {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -413,7 +437,7 @@ a {
 input[type="checkbox"] {
   transform: translateY(2px);
   color: var(--secondary);
-  border: 1px solid var(--lightgray);
+  border: 1px solid var(--control-border, var(--lightgray));
   border-radius: 3px;
   background-color: var(--light);
   position: relative;

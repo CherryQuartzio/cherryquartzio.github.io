@@ -24,12 +24,16 @@ export const DefaultFrame: PageFrame = {
   }: PageFrameProps) {
     return (
       <>
-        <aside class="left sidebar" data-sidebar-mode={sidebars?.left ?? "fit"}>
+        <aside
+          class="left sidebar"
+          data-sidebar-mode={sidebars?.left ?? "fit"}
+          aria-label="Primary navigation and tools"
+        >
           {left.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}
         </aside>
-        <main class="center">
+        <main id="main-content" tabIndex={-1} class="center">
           <div class="page-header">
             <Header {...componentData}>
               {header.map((HeaderComponent) => (
@@ -50,7 +54,11 @@ export const DefaultFrame: PageFrame = {
             ))}
           </div>
         </main>
-        <aside class="right sidebar" data-sidebar-mode={sidebars?.right ?? "fit"}>
+        <aside
+          class="right sidebar"
+          data-sidebar-mode={sidebars?.right ?? "fit"}
+          aria-label="Page tools and outline"
+        >
           {right.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}

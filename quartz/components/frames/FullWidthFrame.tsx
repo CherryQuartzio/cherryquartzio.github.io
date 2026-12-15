@@ -23,7 +23,7 @@ export const FullWidthFrame: PageFrame = {
   }: PageFrameProps) {
     return (
       <>
-        <main class="center full-width">
+        <main id="main-content" tabIndex={-1} class="center full-width">
           <div class="page-header">
             <Header {...componentData}>
               {header.map((HeaderComponent) => (

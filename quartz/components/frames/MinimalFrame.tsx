@@ -13,7 +13,7 @@ export const MinimalFrame: PageFrame = {
   render({ componentData, pageBody: Content, footer }: PageFrameProps) {
     return (
       <>
-        <main class="center minimal">
+        <main id="main-content" tabIndex={-1} class="center minimal">
           <Content {...componentData} />
         </main>
         {footer.map((FooterComponent) => (
